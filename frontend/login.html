@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#123f36" name="theme-color"/>
+<meta content="Masuk ke akunmu di Campus Bid, platform lelang barang bekas mahasiswa." name="description"/>
+<title>Masuk — Campus Bid</title>
+<script defer="" src="js/config.js"></script>
+<script defer="" src="js/data.js"></script>
+<script defer="" src="js/api.js"></script>
+<script defer="" src="js/ui.js"></script>
+<script defer="" src="js/auth.js"></script>
+<link href="css/atelier.css" rel="stylesheet"/><link href="css/premium.css" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="css/style.css" rel="stylesheet"/></head>
+<body class="page-login">
+
+<header class="site-header">
+<div class="container nav-container">
+<a aria-label="Campus Bid — beranda" class="brand" href="index.html"><span aria-hidden="true" class="brand-monogram"><svg fill="none" height="26" viewbox="0 0 32 32" width="26"><path d="M6 21h20M9 14.5l7-7 7 7-7 7-7-7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="m21 5 4-4" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path></svg></span><span class="brand-word">campus<span>bid.</span></span></a>
+<nav aria-label="Menu utama" class="desktop-nav"><a class="nav-link" href="index.html">Beranda</a><a class="nav-link" href="index.html#katalog">Katalog</a><a class="nav-link" href="index.html#cara-kerja">Cara kerja</a><a class="nav-link" href="dashboard.html">Dashboard</a></nav>
+<a class="nav-cta" href="index.html#katalog"><span>Jelajahi lelang</span><span aria-hidden="true">↗</span></a>
+<button aria-expanded="false" aria-label="Buka atau tutup menu navigasi" class="mobile-menu-toggle" type="button"><span aria-hidden="true">☰</span> Menu</button></div>
+</header><div aria-label="Informasi mode aplikasi" aria-live="polite" class="mode-notice" id="mode-notice" role="status"></div>
+<main class="auth-main container">
+<section aria-label="Tentang Campus Bid" class="auth-panel"><div class="auth-panel-content"><span class="auth-eyebrow">CAMPUS BID / COMMUNITY MARKETPLACE</span><h2>Barang terbaik.<br/><em>Cerita berikutnya.</em></h2><p>Satu tempat untuk menemukan barang preloved, ikut penawaran, dan menjual barang yang masih punya nilai.</p><div class="auth-showcase"><span>FEATURED ITEM</span><strong>Laptop Kuliah 14 inci</strong><div><small>HARGA TERTINGGI</small><b>Rp2.850.000</b></div></div><div class="auth-panel-foot">Dibuat untuk mahasiswa <span>↗</span></div></div></section>
+<section aria-labelledby="auth-title" class="auth-card">
+<div class="auth-card-inner">
+<a class="auth-back" href="index.html">← Kembali ke beranda</a>
+<div class="auth-form-heading"><span class="auth-section-tag">MASUK KE CAMPUS BID</span><h1 id="auth-title">Masuk ke Campus Bid.</h1><p>Masuk untuk mulai menjelajahi lelang barang kampus.</p></div>
+<form data-mode="login" id="auth-form" novalidate="">
+<div class="field">
+<label for="email">Email</label>
+<input autocomplete="email" id="email" name="email" placeholder="nama@email.com" required="" type="email"/>
+</div>
+<div class="field">
+<label for="password">Password</label>
+<div class="password-wrap"><input autocomplete="current-password" id="password" minlength="8" name="password" placeholder="Masukkan password" required="" type="password"/><button aria-label="Tampilkan password" aria-pressed="false" class="password-toggle" data-toggle="password" type="button">Lihat</button></div>
+</div>
+<button class="button button-primary auth-submit" type="submit">Masuk <span aria-hidden="true">→</span></button>
+<p aria-live="polite" class="auth-message" hidden="" id="auth-message" role="status"></p>
+</form>
+<div class="auth-switch">Belum punya akun? <a href="register.html">Daftar di sini</a></div>
+</div>
+</section>
+</main>
+<footer class="auth-footer container"><span>© campusbid.</span></footer>
+</body>
+</html>

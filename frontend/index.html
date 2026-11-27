@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#123f36" name="theme-color"/>
+<meta content="Campus Bid, platform lelang barang preloved khusus mahasiswa." name="description"/>
+<title>Campus Bid — Marketplace Lelang Mahasiswa</title>
+<script defer="" src="js/config.js"></script>
+<script defer src="js/nav-auth.js"></script>
+<script defer="" src="js/data.js"></script>
+<script defer="" src="js/api.js"></script>
+<script defer="" src="js/ui.js"></script>
+<script defer="" src="js/main.js"></script>
+<link href="css/atelier.css" rel="stylesheet"/><link href="css/premium.css" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="css/style.css" rel="stylesheet"/></head>
+<body class="page-index">
+
+<header class="site-header">
+<div class="container nav-container">
+<a aria-label="Campus Bid — beranda" class="brand" href="#beranda"><span aria-hidden="true" class="brand-monogram"><svg fill="none" height="26" viewbox="0 0 32 32" width="26"><path d="M6 21h20M9 14.5l7-7 7 7-7 7-7-7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="m21 5 4-4" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path></svg></span><span class="brand-word">campus<span>bid.</span></span></a>
+<nav aria-label="Menu utama" class="desktop-nav"><a class="nav-link active" href="index.html">Beranda</a><a class="nav-link" href="index.html#katalog">Katalog</a><a class="nav-link" href="index.html#cara-kerja">Cara kerja</a><a class="nav-link" href="dashboard.html">Dashboard</a><a class="nav-link mobile-auth-link" href="login.html">Masuk / Daftar</a></nav>
+<a class="nav-cta" href="login.html"><span>Masuk / Daftar</span><span aria-hidden="true">↗</span></a>
+<button aria-expanded="false" aria-label="Buka atau tutup menu navigasi" class="mobile-menu-toggle" type="button"><span aria-hidden="true">☰</span> Menu</button></div>
+</header><div aria-label="Informasi mode aplikasi" aria-live="polite" class="mode-notice" id="mode-notice" role="status"></div>
+<main id="beranda">
+<section aria-labelledby="hero-title" class="hero container" id="hero-home">
+<div aria-hidden="true" class="hero-visual"><div class="hero-photo-tint"></div></div>
+<div class="hero-copy">
+<div class="eyebrow"><span class="eyebrow-line"></span> CAMPUS BID / MARKETPLACE MAHASISWA</div>
+<h1 id="hero-title">Barang punya nilai.<br/><span>Kesempatan baru.</span></h1>
+<p>Beli dan jual barang bekas mahasiswa lewat lelang yang lebih terbuka. Temukan pilihan menarik, pantau harganya, dan tawar dengan percaya diri.</p>
+<div class="hero-actions"><a class="button button-primary" href="#katalog">Jelajahi lelang <span aria-hidden="true">↗</span></a><a class="button button-light" href="dashboard.html#tambah-barang">Mulai menjual <span aria-hidden="true">→</span></a></div>
+<div class="hero-trust"><span><i aria-hidden="true"></i> Penawaran transparan</span><span>Dirancang untuk mahasiswa</span></div>
+</div>
+<div aria-label="Lelang pilihan" class="hero-feature">
+<div class="hero-feature-top"><span class="hero-feature-kicker"><span class="live-dot"></span> LELANG PILIHAN</span><div class="feature-controls"><button aria-label="Lelang pilihan sebelumnya" id="feature-prev" type="button">←</button><span id="feature-index">01 / 06</span><button aria-label="Lelang pilihan berikutnya" id="feature-next" type="button">→</button></div></div>
+<div class="feature-main"><img alt="Foto barang pilihan" id="feature-image" src="assets/images/laptop.svg"/><div class="feature-text"><span id="feature-category">ELEKTRONIK · BERLANGSUNG</span><strong id="feature-name">Laptop Kuliah 14 inci</strong><span class="feature-price-label">Penawaran tertinggi</span><b id="feature-price">Rp2.850.000</b></div></div>
+<a href="detail.html?id=1" id="feature-link">Lihat detail barang <span aria-hidden="true">↗</span></a>
+</div>
+<div class="hero-counter">CURATED FINDS <span> / SECOND LIFE GOODS</span></div>
+</section><section aria-labelledby="search-heading" class="filter-shell container">
+<div class="filter-panel" id="filter-panel">
+<div class="filter-title"><span>JELAJAHI KOLEKSI</span><strong id="search-heading">Cari barang yang kamu butuhkan</strong></div>
+<div class="search-wrap"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="22"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><label class="sr-only" for="search-input">Cari barang lelang</label><input autocomplete="off" id="search-input" placeholder="Laptop, buku kuliah, headphone..." type="search"/></div>
+<div class="sort-wrap"><label for="sort-select">Urutkan berdasarkan</label><select id="sort-select"><option value="terdekat">Segera berakhir</option><option value="termurah">Harga terendah</option><option value="termahal">Harga tertinggi</option><option value="terbaru">Waktu tersisa terlama</option></select></div>
+<button aria-pressed="false" class="filter-favorites" id="favorites-only" title="Tampilkan barang yang disimpan" type="button">♡ <span>Favorit</span> <b id="favorites-count">0</b></button>
+</div>
+<div class="search-suggestions"><span>Sering dicari:</span><button data-quick-search="Laptop" type="button">Laptop ↗</button><button data-quick-search="Buku" type="button">Buku ↗</button><button data-quick-search="Tas" type="button">Tas ↗</button><span class="search-note">Gunakan filter untuk menemukan barang lebih cepat.</span></div>
+</section>
+<section aria-label="Keunggulan Campus Bid" class="benefits container">
+<div class="benefit"><span class="benefit-num">01</span><div><strong>Jelajahi pilihan</strong><span>Barang kuliah, elektronik, dan aksesori dalam satu katalog.</span></div></div>
+<div class="benefit"><span class="benefit-num">02</span><div><strong>Penawaran transparan</strong><span>Harga tertinggi dan riwayat bid dapat diperiksa.</span></div></div>
+<div class="benefit"><span class="benefit-num">03</span><div><strong>Pantau waktu lelang</strong><span>Countdown membantu kamu mengikuti sesi yang aktif.</span></div></div>
+</section>
+<section aria-labelledby="catalog-title" class="catalog-section container" id="katalog">
+<div class="section-heading"><div><div class="section-kicker">KATALOG TERBARU <span> / LIVE AUCTIONS</span></div><h2 id="catalog-title">Pilihan menarik, <em>harga terbuka.</em></h2><p>Cari barang sesuai kebutuhanmu. Harga, waktu, dan penawaran terlihat jelas di setiap lelang.</p></div><div class="auction-summary"><span class="summary-pulse"></span><span id="active-counter">Memuat lelang...</span></div></div>
+<div aria-label="Filter kategori" class="category-filters" id="category-filters">
+<button aria-pressed="true" class="category-button is-active" data-category="Semua" type="button">Semua Barang</button>
+<button aria-pressed="false" class="category-button" data-category="Elektronik" type="button">Elektronik</button>
+<button aria-pressed="false" class="category-button" data-category="Aksesoris" type="button">Aksesoris</button>
+<button aria-pressed="false" class="category-button" data-category="Buku" type="button">Buku</button>
+</div>
+<div aria-live="polite" class="result-caption" id="result-caption">Memuat katalog…</div><p class="connection-error" hidden="" id="catalog-error" role="alert"></p>
+<div class="product-grid" id="auction-grid"></div>
+<div class="empty-state" hidden="" id="empty-state"><div class="empty-icon">⌕</div><h3>Barang tidak ditemukan</h3><p>Coba kata kunci lain atau pilih kategori Semua Barang.</p><button class="button button-primary" id="reset-filters" type="button">Hapus filter</button></div>
+<div aria-live="polite" class="favorite-notification" hidden="" id="favorite-notification" role="status"></div></section>
+<section aria-labelledby="how-title" class="how-section container" id="cara-kerja"><div class="how-intro"><span class="section-kicker">SIMPLE. CLEAR. TRANSPARENT.</span><h2 id="how-title">Cara lelang yang <em>lebih sederhana.</em></h2><p>Tiga langkah untuk menemukan barang pilihan dan mengikuti penawaran secara terstruktur.</p><a class="how-link" href="#katalog">Mulai jelajahi barang <span>↗</span></a></div><div class="how-steps"><article class="how-step"><span>01 / DISCOVER</span><h3>Temukan barang</h3><p>Cari berdasarkan kategori, lalu baca kondisi dan informasi penjual.</p></article><article class="how-step"><span>02 / BID</span><h3>Ajukan tawaran</h3><p>Ikuti harga minimum dan kelipatan bid yang tertera.</p></article><article class="how-step"><span>03 / TRACK</span><h3>Pantau lelang</h3><p>Periksa countdown serta perubahan harga dan riwayat penawaran.</p></article></div></section><section aria-labelledby="cta-title" class="community-cta container"><div class="cta-copy"><span class="cta-kicker">SELL WITH PURPOSE</span><h2 id="cta-title">Barang yang tak terpakai,<br/><em>masih punya nilai.</em></h2><p>Jadikan barang kuliah yang masih layak sebagai peluang bagi mahasiswa lain. Mulai lelang langsung dari dashboard penjual.</p><a class="button button-cta" href="dashboard.html#tambah-barang">Buat lelang sekarang <span>↗</span></a></div><div aria-hidden="true" class="cta-photo"><div class="cta-photo-label">BETTER THINGS / SECOND LIFE</div></div></section>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="#beranda">campus<span>bid.</span></a><p>Temukan barang pilihan. Tawar dengan jelas. Untuk komunitas mahasiswa.</p><small>© <span id="year"></span> Campus Bid</small></div></footer>
+</body>
+</html>

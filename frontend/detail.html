@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#123f36" name="theme-color"/>
+<meta content="Lihat detail barang, countdown, dan simulasi penawaran di Campus Bid." name="description"/>
+<title>Detail Lelang — Campus Bid</title>
+<script defer="" src="js/config.js"></script>
+<script defer src="js/nav-auth.js"></script>
+<script defer="" src="js/data.js"></script>
+<script defer="" src="js/api.js"></script>
+<script defer="" src="js/ui.js"></script>
+<script defer="" src="js/detail.js"></script>
+<link href="css/atelier.css" rel="stylesheet"/><link href="css/premium.css" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="css/style.css" rel="stylesheet"/></head>
+<body class="page-detail">
+
+<header class="site-header">
+<div class="container nav-container">
+<a aria-label="Campus Bid — beranda" class="brand" href="index.html"><span aria-hidden="true" class="brand-monogram"><svg fill="none" height="26" viewbox="0 0 32 32" width="26"><path d="M6 21h20M9 14.5l7-7 7 7-7 7-7-7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="m21 5 4-4" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path></svg></span><span class="brand-word">campus<span>bid.</span></span></a>
+<nav aria-label="Menu utama" class="desktop-nav"><a class="nav-link" href="index.html">Beranda</a><a class="nav-link" href="index.html#katalog">Katalog</a><a class="nav-link" href="index.html#cara-kerja">Cara kerja</a><a class="nav-link" href="dashboard.html">Dashboard</a><a class="nav-link mobile-auth-link" href="login.html">Masuk / Daftar</a></nav>
+<a class="nav-cta" href="login.html"><span>Masuk / Daftar</span><span aria-hidden="true">↗</span></a>
+<button aria-expanded="false" aria-label="Buka atau tutup menu navigasi" class="mobile-menu-toggle" type="button"><span aria-hidden="true">☰</span> Menu</button></div>
+</header><div aria-label="Informasi mode aplikasi" aria-live="polite" class="mode-notice" id="mode-notice" role="status"></div>
+<main class="container detail-main" id="main-content">
+<nav aria-label="Breadcrumb" class="breadcrumbs"><a href="index.html">Beranda</a><span aria-hidden="true">/</span><a href="index.html#katalog">Jelajah Lelang</a><span aria-hidden="true">/</span><span id="breadcrumb-name">Detail Barang</span></nav>
+<div class="detail-not-found" hidden="" id="not-found"><span class="not-found-icon">⌕</span><h1>Barang lelang tidak ditemukan</h1><p>Barang ini tidak ditemukan atau belum tersedia.</p><a class="button button-primary" href="index.html#katalog">← Kembali ke katalog</a></div>
+<div hidden="" id="detail-view">
+<div class="detail-topline"><span class="section-kicker">DETAIL BARANG / PENAWARAN TERBUKA</span><span class="demo-pill"><span class="demo-pulse"></span> MODE SIMULASI</span></div>
+<div class="detail-layout">
+<div class="detail-left">
+<section aria-label="Informasi barang" class="detail-product-card">
+<div class="detail-product-image"><img alt="" id="product-image" src="assets/images/laptop.svg"/><span class="detail-category" id="product-category"></span></div>
+<div class="detail-product-content">
+<div class="detail-product-heading"><div><span class="detail-overline">DETAIL PRODUK / LELANG MAHASISWA</span><h1 id="product-title">Nama barang</h1></div><span class="detail-live" id="product-status">● LIVE</span></div>
+<p class="detail-description" id="product-description"></p>
+<div class="detail-meta"><div class="detail-meta-item"><span>Kondisi</span><strong id="product-condition"></strong></div><div class="detail-meta-item"><span>Penjual</span><strong id="product-seller"></strong></div><div class="detail-meta-item"><span>ID lelang</span><strong id="product-id"></strong></div></div><div class="detail-assurance"><span>✓ Harga transparan</span><span>✓ Countdown lelang</span><span>✓ Riwayat bid jelas</span></div>
+</div>
+</section>
+<section aria-labelledby="history-title" class="history-card">
+<div class="history-title-row"><div><span class="section-kicker">SEMUA TAWARAN TERCATAT</span><h2 id="history-title">Aktivitas penawaran</h2></div><span class="history-total" id="history-count"></span></div>
+<p class="history-help">Seluruh tawaran yang tercatat tersimpan di database.</p>
+<div class="history-table-wrap"><table class="bid-table"><thead><tr><th scope="col">Penawar</th><th scope="col">Nominal bid</th><th scope="col">Waktu</th><th scope="col">Keterangan</th></tr></thead><tbody id="bid-history"></tbody></table></div>
+</section>
+</div>
+<aside aria-label="Informasi dan formulir penawaran" class="detail-right">
+<section aria-labelledby="bid-panel-title" class="bid-panel">
+<div class="panel-eyebrow"><span class="panel-live-dot"></span><span id="bid-panel-title">LELANG BERLANGSUNG</span></div>
+<div class="current-price-label">Penawaran tertinggi saat ini</div>
+<div class="current-price" id="highest-bid">Rp0</div>
+<div class="bid-stats"><div><span>Harga awal</span><strong id="starting-price">—</strong></div><div><span>Total bid</span><strong id="bid-count">—</strong></div></div>
+<div class="countdown-panel"><div><span>Waktu tersisa</span><span aria-hidden="true">◷</span></div><strong id="time-left" role="timer">--j --m --d</strong><small>Countdown ini berdasarkan jam browser (demo).</small></div>
+<div class="bid-form-section">
+<h2>Buat penawaran</h2>
+<p>Minimum tawaran berikutnya: <strong id="minimum-bid">—</strong></p>
+<form id="bid-form" novalidate="">
+<label for="bid-amount">Nominal penawaran (Rp)</label>
+<div class="bid-input-wrap"><span>Rp</span><input aria-describedby="bid-hint" id="bid-amount" inputmode="numeric" min="0" name="bid_amount" placeholder="Contoh: 3000000" required="" step="1" type="number"/></div>
+<small class="bid-input-hint" id="bid-hint">Masukkan nominal sesuai kelipatan bid.</small>
+<div aria-label="Contoh kenaikan penawaran" class="quick-bids"><button data-increment="1" type="button">+1×</button><button data-increment="2" type="button">+2×</button><button data-increment="5" type="button">+5×</button><span>kelipatan</span></div>
+<button class="button button-primary submit-bid" data-action-label="Ajukan Penawaran ↗" id="bid-submit" type="submit">Ajukan Penawaran Demo <span aria-hidden="true">↗</span></button>
+<p aria-live="polite" class="bid-message" hidden="" id="bid-message" role="status"></p>
+</form>
+</div>
+<p class="demo-disclaimer"><span aria-hidden="true">ⓘ</span> Ini hanya simulasi frontend. Tidak membutuhkan login, tidak melakukan pembayaran, dan tidak menyimpan penawaran ke Oracle.</p>
+</section>
+<a class="back-catalog" href="index.html#katalog">← Lihat lelang lainnya</a>
+</aside>
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="index.html">campus<span>bid.</span></a><p>Tempat barang lama menemukan pemilik baru. Dirancang untuk komunitas mahasiswa.</p><small>© <span id="year"></span> Campus Bid</small></div></footer>
+</body>
+</html>

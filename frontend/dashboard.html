@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#123f36" name="theme-color"/>
+<meta content="Dashboard penjual untuk mengelola lelang Campus Bid." name="description"/>
+<title>Dashboard Penjual — Campus Bid</title>
+<script defer="" src="js/config.js"></script>
+<script defer src="js/nav-auth.js"></script>
+<script defer="" src="js/data.js"></script>
+<script defer="" src="js/api.js"></script>
+<script defer="" src="js/ui.js"></script>
+<script defer="" src="js/dashboard.js"></script>
+<link href="css/atelier.css" rel="stylesheet"/><link href="css/premium.css" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="css/style.css" rel="stylesheet"/></head>
+<body class="page-dashboard">
+
+<header class="site-header">
+<div class="container nav-container">
+<a aria-label="Campus Bid — beranda" class="brand" href="index.html"><span aria-hidden="true" class="brand-monogram"><svg fill="none" height="26" viewbox="0 0 32 32" width="26"><path d="M6 21h20M9 14.5l7-7 7 7-7 7-7-7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path><path d="m21 5 4-4" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path></svg></span><span class="brand-word">campus<span>bid.</span></span></a>
+<nav aria-label="Menu utama" class="desktop-nav"><a class="nav-link" href="index.html">Beranda</a><a class="nav-link" href="index.html#katalog">Katalog</a><a class="nav-link" href="index.html#cara-kerja">Cara kerja</a><a class="nav-link active" href="dashboard.html">Dashboard</a><a class="nav-link mobile-auth-link" href="login.html">Masuk / Daftar</a></nav>
+<a class="nav-cta" href="login.html"><span>Masuk / Daftar</span><span aria-hidden="true">↗</span></a>
+<button aria-expanded="false" aria-label="Buka atau tutup menu navigasi" class="mobile-menu-toggle" type="button"><span aria-hidden="true">☰</span> Menu</button></div>
+</header><div aria-label="Informasi mode aplikasi" aria-live="polite" class="mode-notice" id="mode-notice" role="status"></div>
+<main class="container dashboard-main">
+<div class="dash-breadcrumb"><a href="index.html">Beranda</a><span aria-hidden="true">/</span>Dashboard Penjual</div>
+<section aria-labelledby="dash-title" class="dash-banner"><div class="dash-banner-copy"><span class="dash-label">SELLER WORKSPACE / CAMPUS BID</span><h1 id="dash-title">Semua lelangmu.<br/><span>Satu tempat.</span></h1><p>Pantau barang yang kamu jual, kelola sesi lelang, dan buat penawaran baru dengan lebih praktis.</p><a class="dash-banner-link" href="#tambah-barang">Buat lelang baru <span aria-hidden="true">↗</span></a></div><div aria-hidden="true" class="dash-banner-photo"><span>SELL SMARTER<br/>BUY BETTER.</span></div></section>
+<div class="dash-demo-note" role="note"><span aria-hidden="true">ⓘ</span><div><b>Ini dashboard simulasi.</b> Kamu bisa mencoba tambah, tutup, dan batalkan lelang tanpa login. Perubahan hanya disimpan sementara di browser, bukan ke Oracle. Penutupan demo tidak menentukan pemenang atau membuat transaksi.</div></div>
+<section aria-label="Ringkasan lelang penjual" class="dash-metrics">
+<article class="dash-metric"><span aria-hidden="true" class="metric-icon icon-purple">▣</span><div><span>Total lelang</span><strong id="metric-total">0</strong><small>Barang yang kamu kelola</small></div></article>
+<article class="dash-metric"><span aria-hidden="true" class="metric-icon icon-green">◉</span><div><span>Masih berlangsung</span><strong id="metric-live">0</strong><small>Dapat menerima bid</small></div></article>
+<article class="dash-metric"><span aria-hidden="true" class="metric-icon icon-orange">✓</span><div><span>Sudah selesai</span><strong id="metric-ended">0</strong><small>Termasuk selesai oleh waktu</small></div></article>
+</section>
+<div class="dash-content">
+<section aria-labelledby="seller-list-title" class="seller-list-panel">
+<div class="panel-heading"><div><span class="dash-kicker">DAFTAR LELANGMU</span><h2 id="seller-list-title">Daftar lelang saya</h2><p>Lihat status, harga, dan tindakan untuk barang penjual demo.</p></div><span class="list-total" id="list-total">0 barang</span></div>
+<div aria-label="Filter status lelang" class="status-filter" role="group">
+<button aria-pressed="true" class="filter-status active" data-filter="semua" type="button">Semua</button>
+<button aria-pressed="false" class="filter-status" data-filter="berlangsung" type="button">Berlangsung</button>
+<button aria-pressed="false" class="filter-status" data-filter="selesai" type="button">Selesai</button>
+<button aria-pressed="false" class="filter-status" data-filter="batal" type="button">Dibatalkan</button>
+</div>
+<p class="dash-message error" hidden="" id="load-message" role="alert"></p><div aria-live="polite" class="seller-list" id="seller-list"></div>
+<div class="seller-empty" hidden="" id="list-empty"><span aria-hidden="true">▢</span><strong>Belum ada barang untuk filter ini</strong><p>Tambah lelang baru atau pilih filter lain.</p></div>
+<p aria-live="polite" class="dash-message" hidden="" id="action-message" role="status"></p>
+<div class="seller-list-footer"><span>◷</span> Countdown hanya mengikuti jam browser. Status akhir harus dipastikan oleh backend.</div>
+</section>
+<section aria-labelledby="add-title" class="seller-form-panel" id="tambah-barang">
+<div class="panel-heading form-heading"><div><span class="dash-kicker">BUAT SESI BARU</span><h2 id="add-title">Tambah barang</h2><p>Isi informasi barang yang ingin kamu lelang.</p></div><span class="form-head-icon">+</span></div>
+<form id="add-auction-form" novalidate="">
+<div class="dash-field"><label for="item-name">Nama barang <span>*</span></label><input id="item-name" maxlength="80" minlength="5" name="nama_barang" placeholder="Contoh: Buku Pemrograman" required=""/></div>
+<div class="dash-form-row"><div class="dash-field"><label for="item-category">Kategori <span>*</span></label><select id="item-category" name="kategori" required=""><option disabled="" selected="" value="">Pilih kategori</option><option>Elektronik</option><option>Aksesoris</option><option>Buku</option></select></div><div class="dash-field"><label for="item-condition">Kondisi <span>*</span></label><select id="item-condition" name="kondisi" required=""><option disabled="" selected="" value="">Pilih kondisi</option><option>Bekas, kondisi sangat baik</option><option>Bekas, kondisi baik</option><option>Bekas, kondisi cukup</option></select></div></div>
+<div class="dash-field"><label for="item-description">Deskripsi barang <span>*</span></label><textarea id="item-description" maxlength="500" minlength="15" name="deskripsi" placeholder="Jelaskan kondisi, kelengkapan, dan kekurangan barang..." required="" rows="4"></textarea><small>Minimal 15 karakter, maksimal 500 karakter.</small></div>
+<div class="dash-form-row"><div class="dash-field"><label for="item-price">Harga awal (Rp) <span>*</span></label><input id="item-price" inputmode="numeric" max="1000000000" min="1000" name="harga_awal" placeholder="100000" required="" step="1000" type="number"/></div><div class="dash-field"><label for="item-step">Kelipatan bid (Rp) <span>*</span></label><input id="item-step" inputmode="numeric" max="1000000" min="1000" name="kelipatan_bid" placeholder="5000" required="" step="1000" type="number"/></div></div>
+<div class="dash-form-row"><div class="dash-field"><label for="item-duration">Durasi lelang <span>*</span></label><select id="item-duration" name="durasi_jam" required=""><option value="6">6 jam</option><option value="12">12 jam</option><option selected="" value="24">24 jam</option><option value="48">48 jam</option><option value="72">72 jam</option></select></div><div class="dash-field"><label for="item-photo">Ilustrasi barang <span>*</span></label><select id="item-photo" name="foto" required=""><option value="books">Buku</option><option value="laptop">Laptop</option><option value="keyboard">Keyboard</option><option value="headphone">Headphone</option><option value="backpack">Tas</option><option value="camera">Kamera</option></select></div></div>
+<div class="image-preview"><img alt="Pratinjau foto produk" id="item-preview" onerror="this.onerror=null;this.src='assets/images/books.svg'" src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&amp;fit=crop&amp;w=900&amp;q=84"/><span>Ilustrasi contoh, bukan foto upload. Unggah foto asli akan dibuat saat integrasi backend.</span></div>
+<button class="button button-primary dash-submit" data-action-label="+ Terbitkan Lelang" type="submit">+ Terbitkan Lelang Demo</button>
+<p aria-live="polite" class="dash-message" hidden="" id="form-message" role="status"></p>
+</form>
+</section>
+</div>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="index.html">campus<span>bid.</span></a><p>Tempat barang lama menemukan pemilik baru. Dirancang untuk komunitas mahasiswa.</p><small>© <span id="year"></span> Campus Bid</small></div></footer>
+</body>
+</html>
