@@ -4,6 +4,21 @@ CampusBid adalah platform lelang barang bekas terpercaya yang dirancang khusus u
 
 ## 📸 Tangkapan Layar (Screenshots)
 
+### 1. Halaman Login
+![Halaman Login](docs/screenshots/app-login.png)
+
+### 2. Dashboard
+![Dashboard](docs/screenshots/app-dashboard.png)
+
+### 3. Katalog Barang
+![Katalog Barang](docs/screenshots/app-katalog.png)
+
+### 4. Detail & Bidding Lelang
+![Detail Bid](docs/screenshots/app-detail-bid.png)
+
+### 5. Buat Lelang Baru
+![Buat Lelang](docs/screenshots/app-buat-lelang.png)
+
 ## 🌐 Tautan Live Demo
 - **Aplikasi Live:** 
 - **API Health Check:** 
