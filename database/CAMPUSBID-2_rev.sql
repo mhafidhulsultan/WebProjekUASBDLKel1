@@ -105,7 +105,6 @@ BEGIN
         END
     WHERE id_user = :NEW.id_user;
 END;
-/
 
 -- 3. Trigger Auto-Update Harga Tertinggi Lelang
 CREATE OR REPLACE TRIGGER trg_update_harga_tertinggi
@@ -116,7 +115,6 @@ BEGIN
     SET harga_tertinggi_saat_ini = :NEW.nominal_bid
     WHERE id_lelang = :NEW.id_lelang;
 END;
-/
 
 -- 4. Stored Procedure Penutupan Lelang & Penentuan Pemenang
 CREATE OR REPLACE PROCEDURE sp_selesaikan_lelang(p_id_lelang IN NUMBER)
@@ -155,7 +153,6 @@ BEGIN
     
     COMMIT;
 END;
-/
 
 -- INSERT DATA DUMMY AWAL (HARUS BERURUTAN: Users -> Barang -> Sesi Lelang)
 INSERT INTO users (nama, npm, email, password, no_wa) VALUES
