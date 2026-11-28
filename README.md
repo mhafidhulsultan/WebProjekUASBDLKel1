@@ -26,7 +26,8 @@ Banyak mahasiswa yang kesulitan mencari barang bekas layak pakai dengan harga wa
 Oracle dipilih karena ketangguhannya dalam menangani skenario *transaction* yang menuntut konsistensi tinggi (seperti *bidding* lelang yang kompetitif) serta fitur PL/SQL yang solid untuk logika bisnis di tingkat database. Node.js dipilih karena memiliki arsitektur *non-blocking* yang ringan dan sangat cocok dengan kebutuhan sistem lelang yang butuh interaksi cepat (Cepat merespons API), serta kompatibilitas driver `oracledb` yang sangat baik.
 
 ## 📐 Diagram Arsitektur / ERD Database
-![ERD CampusBid](./database/erd_campusbid.png)
+<img width="1920" height="1080" alt="CAMPUSBID" src="https://github.com/user-attachments/assets/01b196c2-5085-4fe0-a8f0-e832d122c3ac" />
+
 
 ## ⚙️ Prasyarat (Prerequisites)
 Sebelum menjalankan proyek ini di mesin lokal, pastikan Anda telah menginstal:
