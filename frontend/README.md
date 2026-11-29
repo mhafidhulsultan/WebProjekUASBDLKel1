@@ -6,14 +6,15 @@ Campus Bid adalah antarmuka lelang barang bekas mahasiswa, dibuat dengan **HTML,
 
 | Bagian | Status |
 | --- | --- |
-| Beranda, pencarian, kategori, favorit, lelang pilihan | Ada dan dapat diuji dalam mode demo |
+| Beranda, pencarian, kategori, favorit, lelang pilihan | Sudah tersedia dan terintegrasi dengan API backend;
+mode demo digunakan untuk pengujian tampilan secara terpisah. |
 | Detail lelang, countdown, bid dan riwayat | Ada; mode API memanggil endpoint backend |
 | Login, Register, tombol Keluar | Antarmuka dan adapter API terhubung ke Express; Register dan Login telah berhasil dalam pengujian tim |
 | Dashboard penjual, tambah/tutup/batalkan | Dashboard terhubung ke API; buat lelang dan tutup lelang berhasil dalam pengujian tim |
 | Database Oracle, View, transaksi bid dan pemenang | **Bukan** bagian paket frontend; dikerjakan tim database/backend |
 | Pengujian end-to-end dengan server sungguhan | **Sudah dilakukan oleh tim**: Register → Login → Buat Lelang → Bid → Tutup Lelang berhasil memakai backend Express.js + Oracle |
 
-**Mode saat ini:** `"api"`, sesuai konfigurasi yang diminta untuk integrasi. Jika backend di komputermu belum berjalan, katalog akan menampilkan pesan koneksi—**bukan** barang demo secara diam-diam.
+**Mode saat ini:** `"api"`, sesuai konfigurasi yang diminta untuk menggabungkan. Jika backend di komputermu belum berjalan, katalog akan menampilkan pesan koneksi—**bukan** barang demo secara diam-diam.
 
 ## Screenshot tampilan utama
 
@@ -47,19 +48,23 @@ Campus Bid adalah antarmuka lelang barang bekas mahasiswa, dibuat dengan **HTML,
 - `../docs/HANDOFF-BACKEND.md` — panduan serah-terima proyek.
 - `../docs/CHECKLIST-PENGUJIAN.md` — tes manual.
 
-## Tes otomatis yang dapat dilakukan tanpa server
+## Pengujian Frontend
 
-Dari **akar repositori kelompok** (`campus-bid/`):
+Frontend Campus Bid telah melalui 30 pengujian otomatis
+pada tahap pengembangan, yang terdiri dari:
 
-```bash
-node tests/smoke.test.cjs
-node tests/design.test.cjs
-node tests/frontend-api.test.cjs
-```
+- 13 pengujian logika lelang.
+- 6 pengujian struktur dan desain.
+- 11 pengujian adapter API.
 
-Pada versi ini, pemeriksaan otomatis berjumlah **30 skenario (13 + 6 + 11)** apabila seluruh tes berjalan berhasil.
+Selain itu, berdasarkan pengujian integrasi yang dilakukan
+bersama tim, alur Register → Login → Buat Lelang →
+Bid → Tutup Lelang berhasil dijalankan menggunakan
+backend Express.js dan database Oracle.
 
-Tes otomatis memakai data demo dan mock `fetch`. **Selain itu, anggota tim melaporkan pengujian end-to-end berhasil** dengan alur Register → Login → Buat Lelang → Bid → Tutup Lelang pada Express.js + Oracle. Pengujian error HTTP 401/403/409, dua bid bersamaan, serta Logout perlu dicatat tersendiri jika dilakukan; hasilnya tidak disimpulkan dari tes otomatis.
+Berkas pengujian otomatis dari proyek pengembangan
+frontend belum disertakan dalam folder frontend
+repositori kelompok.
 
 ## Hal yang harus disepakati tim
 

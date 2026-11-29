@@ -89,8 +89,8 @@ Sesuai ketentuan UAS, AI chatbot boleh dipakai sedangkan AI agent dilarang. Kode
 - **Keamanan kredensial:** isi `.env`, password database, dan `SESSION_SECRET` tidak dikirim ke chatbot. Password dan secret sudah diganti dengan nilai baru yang tidak pernah dikirim ke AI.
 
 ### Huri (Frontend)
-- **Alat:** (diisi oleh yang bersangkutan)
-- **Dipakai untuk:** (diisi oleh yang bersangkutan)
+- **Alat:** ChatGPT (OpenAI), digunakan untuk membantu proses pengembangan frontend Campus Bid melalui percakapan, penyusunan kode, dan evaluasi hasil.
+- **Dipakai untuk:** Membantu merancang dan mengembangkan antarmuka website menggunakan HTML, CSS, dan JavaScript; memberikan referensi desain UI/UX yang modern, responsif, dan mudah digunakan; membantu membuat serta memperbaiki halaman Beranda, Login, Register, Detail Lelang, dan Dashboard Penjual; membantu mengimplementasikan fitur pencarian barang, filter kategori, favorit, countdown, dan penawaran lelang; membantu menyiapkan integrasi frontend dengan REST API Express.js, termasuk penanganan autentikasi dan pesan error; serta membantu melakukan pengujian, dan menemukan kesalahan kode.
 
 ### Sultan (Database)
 - **Alat:** (diisi oleh yang bersangkutan)
