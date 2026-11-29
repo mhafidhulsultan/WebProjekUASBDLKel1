@@ -88,11 +88,11 @@ Sesuai ketentuan UAS, AI chatbot boleh dipakai sedangkan AI agent dilarang. Kode
 - **Dipakai untuk:** menjelaskan konsep (transaction dan penguncian baris, bind variable, bcrypt, sesi dan cookie, CORS, pemanggilan stored procedure dari Node.js); meminta contoh kode endpoint dan koneksi `oracledb` yang kemudian disalin dan ditempel sendiri, dijalankan, dan diuji lewat Thunder Client serta antarmuka web; membaca pesan error (misalnya `ORA-01745`, `ORA-28000`, `ORA-00900`, dan galat CORS); membantu menyusun dokumentasi yang kemudian diperiksa dan disesuaikan sendiri.
 - **Keamanan kredensial:** isi `.env`, password database, dan `SESSION_SECRET` tidak dikirim ke chatbot. Password dan secret sudah diganti dengan nilai baru yang tidak pernah dikirim ke AI.
 
-### Huri (Frontend)
+### Ahmad Damanhuri (Frontend)
 - **Alat:** ChatGPT (OpenAI), digunakan untuk membantu proses pengembangan frontend Campus Bid melalui percakapan, penyusunan kode, dan evaluasi hasil.
 - **Dipakai untuk:** Membantu merancang dan mengembangkan antarmuka website menggunakan HTML, CSS, dan JavaScript; memberikan referensi desain UI/UX yang modern, responsif, dan mudah digunakan; membantu membuat serta memperbaiki halaman Beranda, Login, Register, Detail Lelang, dan Dashboard Penjual; membantu mengimplementasikan fitur pencarian barang, filter kategori, favorit, countdown, dan penawaran lelang; membantu menyiapkan integrasi frontend dengan REST API Express.js, termasuk penanganan autentikasi dan pesan error; serta membantu melakukan pengujian, dan menemukan kesalahan kode.
 
-### Sultan (Database)
-- **Alat:** (diisi oleh yang bersangkutan)
-- **Dipakai untuk:** (diisi oleh yang bersangkutan)
+### Muhammad Hafidhul Sultan (Database)
+- **Alat:** Gemini (Google), digunakan sebagai asisten percakapan *chatbot* untuk memandu proses perancangan, penyusunan kueri, dan evaluasi hasil skrip *database* Oracle untuk aplikasi CampusBid.
+- **Dipakai untuk:** Membantu mendiagnosis dan memberikan penjelasan terkait *error* kode ORA (seperti masalah *constraint*, indeks ganda, dan *parent key*) yang muncul saat eksekusi kueri di DBeaver; membantu merumuskan logika blok PL/SQL (*looping*) untuk menghasilkan 1.000 baris data *dummy* secara dinamis tanpa melanggar relasi antar tabel; memandu penulisan dan penyempurnaan fitur *Trigger* otomatis (seperti *auto-ban* dan pembaruan harga tertinggi lelang) serta *Stored Procedure* untuk penentuan pemenang lelang; memberikan strategi penerapan *Optimizer Hint* dalam pencarian indeks agar Oracle melakukan *Index Range Scan* secara optimal pada distribusi data yang seimbang; serta memandu penyusunan struktur dokumentasi `README.md` pada repositori dan memberikan saran perbaikan format pesan *commit* GitHub sesuai dengan standar ketentuan dari aslab.
 
