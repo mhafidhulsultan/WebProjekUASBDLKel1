@@ -108,3 +108,35 @@ Sesuai ketentuan UAS, AI chatbot boleh dipakai sedangkan AI agent dilarang. Kode
 
 ### Pembelajaran Utama
 Proyek ini memberikan pemahaman mendalam tentang **arsitektur di balik layar sebuah sistem lelang (*bidding*)**. Kami menyadari betapa krusialnya penggunaan *Transaction* (`COMMIT` dan `ROLLBACK`) untuk mencegah anomali data jika ada dua penawar yang melakukan *bid* di milidetik yang sama. Selain itu, kami belajar bahwa memasang *Index* tidak serta-merta membuat *query* lebih cepat jika arsitekturnya tidak dipahami; kita harus mengerti bagaimana *Optimizer* mesin *database* berpikir dan mengevaluasi *Cost*.
+
+### Tantangan Teknis Tersulit & Solusi (Backend)
+
+1. **Nama *Bind Variable* yang Ternyata Kata Khusus Oracle**
+    - **Kendala:** Endpoint pasang *bid* selalu gagal dengan galat `ORA-01745: invalid host/bind variable name`, padahal sintaks query terlihat benar.
+    - **Solusi:** Galatnya menunjuk ke posisi `:uid`. Ternyata `UID` adalah fungsi bawaan Oracle sehingga tidak boleh dipakai sebagai nama *bind variable*. Kami menggantinya menjadi `:id_akun`. Pelajarannya, hindari nama *bind variable* yang sama dengan fungsi atau kata kunci Oracle.
+
+2. **Cookie Login Tidak Terkirim dan Diblokir CORS**
+    - **Kendala:** Setelah frontend dan backend disambungkan, browser menolak permintaan dengan pesan *blocked by CORS policy*, dan sesi login tidak terbawa ke permintaan berikutnya.
+    - **Solusi:** Frontend dan backend berjalan di *port* berbeda, dan browser menganggap `localhost` dan `127.0.0.1` sebagai situs yang berbeda. Kami memakai satu alamat (`127.0.0.1`) di kedua sisi, mendaftarkan *origin* frontend pada konfigurasi CORS dengan `credentials: true`, dan memakai *cookie* sesi `HttpOnly`.
+
+3. **Akun Database Terkunci karena Backend Mengulang Login**
+    - **Kendala:** Setelah password diganti, backend yang masih memakai password lama terus mencoba terhubung sampai Oracle mengunci akun (`ORA-28000`).
+    - **Solusi:** Akun dibuka kuncinya, lalu password di `.env` disamakan dengan password di database sebelum server dinyalakan. Kami juga memastikan *credential* hanya berada di `.env` yang tidak ikut ke repositori.
+
+4. **Skrip SQL Tidak Utuh di DBeaver karena Pemisah `/`**
+    - **Kendala:** Skrip yang memuat pemisah `/` setelah blok *trigger* dan *stored procedure* menghasilkan `ORA-00900`, sehingga *trigger* kedua dan *procedure* tidak terbentuk, dan data awal ikut terlewat. Akibatnya harga tertinggi tidak naik saat ada *bid*, dan penutupan lelang gagal.
+    - **Solusi:** Baris `/` dihapus, lalu hasilnya diverifikasi lewat `user_objects` sampai semua objek berstatus `VALID`, dan seluruh alur (*bid*, harga naik, tutup lelang) diuji ulang dari antarmuka web.
+
+5. **Nama Kolom Oracle Selalu Huruf Besar**
+    - **Kendala:** Hasil *query* berupa `NAMA_BARANG`, sedangkan frontend membaca `nama_barang`, sehingga data tampil kosong.
+    - **Solusi:** Kami menambahkan fungsi kecil di backend yang mengubah semua nama kolom hasil *query* menjadi huruf kecil sebelum dikirim sebagai JSON.
+
+### Pembelajaran Utama
+Dari sisi backend, kami belajar bahwa aturan bisnis harus divalidasi di server (bukan hanya di browser), bahwa *transaction* dan penguncian baris (`FOR UPDATE`) diperlukan agar dua penawaran yang masuk bersamaan tidak saling menimpa, dan bahwa banyak galat integrasi (CORS, *cookie*, nama kolom, urutan skrip) baru terlihat setelah frontend, backend, dan database dijalankan bersama.
+
+### Roadmap / Fitur Mendatang
+
+- Penutupan lelang otomatis saat waktu habis (penjadwal di database atau di server), tanpa menunggu penjual menekan tombol.
+- Pencatatan pelanggaran dari aplikasi (bid palsu atau spam) ke tabel `log_pelanggaran`, sehingga *trigger* auto-ban bekerja dari antarmuka.
+- Penyimpanan sesi yang tetap ada setelah server dimulai ulang, serta dokumentasi API dengan Swagger.
+- *Deployment* backend dan frontend agar dapat diakses publik.
