@@ -134,6 +134,27 @@ Proyek ini memberikan pemahaman mendalam tentang **arsitektur di balik layar seb
 ### Pembelajaran Utama
 Dari sisi backend, kami belajar bahwa aturan bisnis harus divalidasi di server (bukan hanya di browser), bahwa *transaction* dan penguncian baris (`FOR UPDATE`) diperlukan agar dua penawaran yang masuk bersamaan tidak saling menimpa, dan bahwa banyak galat integrasi (CORS, *cookie*, nama kolom, urutan skrip) baru terlihat setelah frontend, backend, dan database dijalankan bersama.
 
+### Tantangan Teknis Tersulit & Solusi (Frontend)
+
+1. **Mengintegrasikan Frontend dengan REST API Backend**
+- **Kendala:** Pada awal pengembangan, frontend Campus Bid menggunakan data simulasi (demo) yang dikelola melalui JavaScript. Ketika dihubungkan dengan backend Express.js dan database Oracle, data barang, harga tertinggi, riwayat penawaran, serta status lelang harus diambil dari API, bukan lagi dari data lokal.
+- **Solusi:** Kami memisahkan konfigurasi dan komunikasi API menggunakan config.js dan api.js. Mode aplikasi diubah menjadi "api" agar data diperoleh melalui endpoint backend. Kami juga menambahkan penanganan kesalahan sehingga ketika server tidak dapat diakses, frontend menampilkan pesan yang sesuai tanpa menggantinya dengan data demo.
+
+2. **Menjaga Konsistensi Tampilan pada Berbagai Ukuran Layar**
+- **Kendala:** Pada tahap awal, beberapa elemen antarmuka seperti navbar, kartu barang, badge status lelang, dan tombol memiliki ukuran serta jarak yang kurang konsisten. Beberapa tulisan juga terlalu kecil sehingga mengurangi kenyamanan pengguna.
+- **Solusi:** Kami melakukan perbaikan UI/UX secara bertahap menggunakan CSS Flexbox, Grid, dan Media Query. Ukuran font, jarak antarelemen, serta tata letak diperbaiki agar lebih rapi dan responsif. Kami juga menggunakan kombinasi font Plus Jakarta Sans dan Space Grotesk untuk memberikan tampilan yang modern, profesional, dan mudah dibaca.
+
+3. **Menangani Validasi Penawaran dan Perubahan Data Lelang**
+- **Kendala:** Sistem lelang memiliki harga tertinggi yang dapat berubah ketika pengguna lain melakukan penawaran. Jika frontend hanya mengandalkan data yang sebelumnya ditampilkan, nominal bid yang dimasukkan pengguna bisa saja sudah tidak sesuai dengan kondisi terbaru.
+- **Solusi:** Kami menerapkan validasi awal terhadap harga minimum dan kelipatan penawaran menggunakan JavaScript. Frontend juga menggunakan polling untuk mengambil pembaruan data secara berkala. Namun, keputusan akhir penerimaan bid tetap dilakukan oleh backend agar penawaran yang masuk sesuai dengan data terbaru di database.
+
+4. **Menangani Autentikasi dan Pesan Kesalahan dari Backend**
+- **Kendala:** Setelah frontend terhubung dengan backend, proses Login, Register, Logout, dan pengajuan bid harus menyesuaikan status autentikasi pengguna. Selain itu, respons kesalahan seperti HTTP 401, 403, dan 409 perlu ditampilkan dengan jelas agar pengguna memahami masalah yang terjadi.
+- **Solusi:** Kami mengembangkan pengelolaan autentikasi melalui auth.js dan nav-auth.js, serta menambahkan penanganan respons API pada api.js. Dengan begitu, frontend dapat menampilkan status akun, mengarahkan pengguna ketika diperlukan, dan memberikan pesan ketika permintaan ditolak oleh backend.
+
+### Pembelajaran Utama
+Dari sisi frontend, kami belajar bahwa pengembangan website tidak hanya berfokus pada tampilan yang menarik, tetapi juga bagaimana setiap fitur dapat digunakan dengan baik dan terhubung dengan backend. Kami memahami pentingnya penggunaan HTML untuk struktur halaman, CSS untuk tampilan responsif, serta JavaScript untuk interaksi pengguna dan komunikasi melalui REST API. Selain itu, kami belajar bahwa validasi pada frontend hanya berfungsi sebagai pemeriksaan awal, sedangkan keamanan dan konsistensi data harus dijamin oleh backend. Proses pengembangan Campus Bid juga memberikan pengalaman dalam memperbaiki UI/UX berdasarkan hasil pengujian, menangani kesalahan API, serta mengintegrasikan frontend dengan Express.js dan Oracle agar seluruh fitur dapat berjalan sebagai satu aplikasi.
+
 ### Roadmap / Fitur Mendatang
 
 - Penutupan lelang otomatis saat waktu habis (penjadwal di database atau di server), tanpa menunggu penjual menekan tombol.
