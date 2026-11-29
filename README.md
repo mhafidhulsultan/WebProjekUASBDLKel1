@@ -20,8 +20,8 @@ CampusBid adalah platform lelang barang bekas terpercaya yang dirancang khusus u
 ![Buat Lelang](docs/screenshots/app-buat-lelang.png)
 
 ## 🌐 Tautan Live Demo
-- **Aplikasi Live:** 
-- **API Health Check:** 
+- **Aplikasi Live:** Belum di-deploy. Aplikasi dijalankan secara lokal di `http://127.0.0.1:5501` (lihat bagian Langkah Instalasi). Demo lengkapnya ada di video presentasi.
+- **API Health Check (lokal):** `http://127.0.0.1:3000/health` → status `200`, isi `{"status":"ok"}`. Bisa dicek dengan `curl http://127.0.0.1:3000/health`.
 
 ## 🎯 Masalah yang Diselesaikan
 Banyak mahasiswa yang kesulitan mencari barang bekas layak pakai dengan harga wajar, atau kesulitan menjual barang lama mereka secara cepat sebelum lulus/pindah kos. Sistem jual-beli konvensional seringkali memunculkan tawar-menawar yang tidak efisien ("harga pas berapa?"). Sistem lelang (*bidding*) di CampusBid menyelesaikan masalah ini dengan mempertemukan penjual dan pembeli secara terstruktur dalam batasan waktu tertentu, sehingga terbentuk harga pasar yang paling adil secara otomatis.
@@ -55,5 +55,44 @@ Sebelum menjalankan proyek ini di mesin lokal, pastikan Anda telah menginstal:
 
 **1. Clone Repository**
 ```bash
-git clone [https://github.com/mhafidhulsultan/WebProjekUASBDLKel1.git](https://github.com/mhafidhulsultan/WebProjekUASBDLKel1.git)
+git clone https://github.com/mhafidhulsultan/WebProjekUASBDLKel1.git
 cd WebProjekUASBDLKel1
+```
+
+**2. Siapkan database**
+
+Buat user database, lalu jalankan `database/CAMPUSBID-2_rev.sql` pada koneksi user tersebut (rinciannya ada di `backend/README.md` dan `database/README.md`).
+
+**3. Jalankan backend**
+```bash
+cd backend
+npm install
+copy .env.example .env
+node index.js
+```
+Isi `.env` dengan nilai milik sendiri. Variabelnya: `PORT`, `DB_USER`, `DB_PASSWORD`, `DB_CONNECT_STRING`, `SESSION_SECRET`. Jangan pernah meng-commit `.env`. Cek backend di `http://127.0.0.1:3000/health`.
+
+**4. Jalankan frontend**
+```bash
+cd ../frontend
+npx http-server -p 5501 -a 127.0.0.1 -c-1
+```
+Buka `http://127.0.0.1:5501/index.html`. Gunakan alamat `127.0.0.1` (bukan `localhost`) agar cookie login terkirim.
+
+## 🤖 Penggunaan AI
+
+Sesuai ketentuan UAS, AI chatbot boleh dipakai sedangkan AI agent dilarang. Kode dari chatbot disalin dan ditempel sendiri oleh anggota, dan setiap anggota dapat menjelaskan bagiannya.
+
+### Shifa Azzuhra (Backend)
+- **Alat:** Claude (Anthropic) versi chat di claude.ai. Tidak memakai IDE agent, CLI agent, maupun agen otomatis lain.
+- **Dipakai untuk:** menjelaskan konsep (transaction dan penguncian baris, bind variable, bcrypt, sesi dan cookie, CORS, pemanggilan stored procedure dari Node.js); meminta contoh kode endpoint dan koneksi `oracledb` yang kemudian disalin dan ditempel sendiri, dijalankan, dan diuji lewat Thunder Client serta antarmuka web; membaca pesan error (misalnya `ORA-01745`, `ORA-28000`, `ORA-00900`, dan galat CORS); membantu menyusun dokumentasi yang kemudian diperiksa dan disesuaikan sendiri.
+- **Keamanan kredensial:** isi `.env`, password database, dan `SESSION_SECRET` tidak dikirim ke chatbot. Password dan secret sudah diganti dengan nilai baru yang tidak pernah dikirim ke AI.
+
+### Huri (Frontend)
+- **Alat:** (diisi oleh yang bersangkutan)
+- **Dipakai untuk:** (diisi oleh yang bersangkutan)
+
+### Sultan (Database)
+- **Alat:** (diisi oleh yang bersangkutan)
+- **Dipakai untuk:** (diisi oleh yang bersangkutan)
+
