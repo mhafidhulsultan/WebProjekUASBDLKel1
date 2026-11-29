@@ -6,8 +6,7 @@ Campus Bid adalah antarmuka lelang barang bekas mahasiswa, dibuat dengan **HTML,
 
 | Bagian | Status |
 | --- | --- |
-| Beranda, pencarian, kategori, favorit, lelang pilihan | Sudah tersedia dan terintegrasi dengan API backend;
-mode demo digunakan untuk pengujian tampilan secara terpisah. |
+| Beranda, pencarian, kategori, favorit, lelang pilihan | Sudah tersedia dan terintegrasi dengan API backend sedangkan mode demo digunakan untuk pengujian tampilan secara terpisah. |
 | Detail lelang, countdown, bid dan riwayat | Ada; mode API memanggil endpoint backend |
 | Login, Register, tombol Keluar | Antarmuka dan adapter API terhubung ke Express; Register dan Login telah berhasil dalam pengujian tim |
 | Dashboard penjual, tambah/tutup/batalkan | Dashboard terhubung ke API; buat lelang dan tutup lelang berhasil dalam pengujian tim |
