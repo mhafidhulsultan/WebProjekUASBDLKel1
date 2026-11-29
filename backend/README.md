@@ -77,7 +77,7 @@ Desain tabel, index, dan ERD ada pada bagian database (folder `database/` dan `d
 
 - Node.js v20 atau lebih baru (versi LTS)
 - Oracle Database XE 21c yang sedang berjalan (service `XEPDB1`)
-- Database sudah dibuat dari skrip SQL di folder `database/` (`CAMPUSBID.sql`)
+- Database sudah dibuat dari skrip SQL di folder `database/` (`CAMPUSBID-2_rev.sql`)
 - DBeaver (opsional, untuk menjalankan skrip dan melihat data)
 - Thunder Client atau Postman (untuk mencoba API tanpa frontend)
 
@@ -94,7 +94,7 @@ npm install
 ### 2. Siapkan database
 
 Buat user database (ganti `<password-anda>` dengan password buatan sendiri), lalu jalankan skrip
-`CAMPUSBID.sql` pada koneksi user tersebut (di DBeaver: buka file, klik editor kosong, tekan `Alt + X`):
+`CAMPUSBID-2_rev.sql` pada koneksi user tersebut (di DBeaver: buka file, klik editor kosong, tekan `Alt + X`):
 
 ```sql
 CREATE USER lelang_user IDENTIFIED BY "<password-anda>" QUOTA UNLIMITED ON USERS;
